@@ -3,7 +3,7 @@ import { listIdeas, createIdea, voteIdea } from './ideasApi.js';
 // === CONFIG ===
 // Cambia esto por la fecha/hora real de cierre del reto
 // Ejemplo: dentro de 3 días desde ahora
-const deadline = new Date('2025-09-25T22:00:00Z');
+const deadline = new Date('2025-09-27T22:00:00Z');
 // Anti-spam básico por navegador (solo para votos)
 const votedKey = 'votedIdeas';
 const getVoted = () => new Set(JSON.parse(localStorage.getItem(votedKey) || '[]'));

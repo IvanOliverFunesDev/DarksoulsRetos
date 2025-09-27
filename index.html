@@ -1,50 +1,63 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-<head>
-   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Pruebas Firestore</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="importmap">
-  {
-    "imports": {
-      "firebase/app": "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js",
-      "firebase/firestore": "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js",
-      "firebase/analytics": "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js"
-    }
-  }
-  </script>
-   
-</head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pruebas Firestore</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "firebase/app": "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js",
+          "firebase/firestore": "https://www.gstatic.com/firebasejs/12.3.0/firebase-firestore.js",
+          "firebase/analytics": "https://www.gstatic.com/firebasejs/12.3.0/firebase-analytics.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="logo-container">
+        <img src="./image/Dark Souls Remastered.png" alt="Dark Souls Remastered" class="main-logo">
+        <div class="subtitle">Reto Semanal</div>
+      </div>
+      <div id="countdown">—</div>
+    </header>
 
-<body>
-  <header>
-    <div class="logo-container">
-      <img src="./image/Dark Souls Remastered.png" alt="Dark Souls Remastered" class="main-logo">
-      <div class="subtitle">Reto Semanal</div>
+    <!-- Banner tipo slider de pruebna/index.html -->
+    <div class="banner">
+      <div class="slider" style="--quantity: 10">
+        <div class="item" style="--position: 1"><img src="./image/Dark-Souls-Gaping-Dragon-Featured.avif" alt=""></div>
+        <div class="item" style="--position: 2"><img src="./image/1366_2000.jpg" alt=""></div>
+        <div class="item" style="--position: 3"><img src="./image/1366_2000.jpg" alt=""></div>
+        <div class="item" style="--position: 4"><img src="./image/2021-12-28-product-3.webp" alt=""></div>
+        <div class="item" style="--position: 5"><img src="./image/3555eeab1f8758ad-1200x675.jpg" alt=""></div>
+        <div class="item" style="--position: 6"><img src="./image/Dark-Souls-Gaping-Dragon-Featured.avif" alt=""></div>
+        <div class="item" style="--position: 7"><img src="./image/Dark-Souls-Gaping-Dragon-Featured.avif" alt=""></div>
+        <div class="item" style="--position: 8"><img src="./image/cover-616-e06488.jpg" alt=""></div>
+        <div class="item" style="--position: 9"><img src="./image/3555eeab1f8758ad-1200x675.jpg" alt=""></div>
+        <div class="item" style="--position: 10"><img src="./image/cover-616-e06488.jpg" alt=""></div>
+      </div>
     </div>
-    <div id="countdown">—</div>
-  </header>
 
-<main>
-    <section id="submit-section">
-      <h2>Propón tu reto</h2>
-      <form id="ideaForm">
-        <textarea id="ideaText" maxlength="200" placeholder="Escribe tu idea (máx. 200 caracteres)" required></textarea>
-        <div>
-          <button type="submit" id="submitBtn">Enviar</button>
-        </div>
-        <p id="formMsg"></p>
-      </form>
-    </section>
+    <main>
+      <section id="submit-section">
+        <h2>Propón tu reto</h2>
+        <form id="ideaForm">
+          <textarea id="ideaText" maxlength="200" placeholder="Escribe tu idea (máx. 200 caracteres)" required></textarea>
+          <div>
+            <button type="submit" id="submitBtn">Enviar</button>
+          </div>
+          <p id="formMsg"></p>
+        </form>
+      </section>
 
-    <section>
-      <h2>Ideas más votadas</h2>
-      <ul id="ideasList"></ul>
-    </section>
-</main>
+      <section>
+        <h2>Ideas más votadas</h2>
+        <ul id="ideasList"></ul>
+      </section>
+    </main>
 
-  <script type="module" src="./scripts.js"></script>
-</body>
-
+    <script type="module" src="./scripts.js"></script>
+  </body>
 </html>

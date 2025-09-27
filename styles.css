@@ -79,173 +79,376 @@ section {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
   border-radius: 15px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-}
+     }
+  @import url('https://fonts.cdnfonts.com/css/ica-rubrik-black');
+  @import url('https://fonts.cdnfonts.com/css/poppins');
 
-section h2 {
-  color: #90cdf4;
-  margin-bottom: 1.5rem;
-  font-size: 1.8rem;
-  text-align: center;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-#ideaForm {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-#ideaText {
-  background: rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
-  padding: 1rem;
-  color: #f7fafc;
-  font-size: 1rem;
-  min-height: 120px;
-  resize: vertical;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(5px);
-}
-
-#ideaText:focus {
-  outline: none;
-  border-color: #63b3ed;
-  box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.2);
-  background: rgba(255, 255, 255, 0.15);
-}
-
-#ideaText::placeholder {
-  color: #a0aec0;
-}
-
-#ideaForm > div {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-}
-
-button {
-  background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 16px rgba(66, 153, 225, 0.3);
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(66, 153, 225, 0.4);
-  background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
-}
-
-button:active {
-  transform: translateY(0);
-}
-
-#formMsg {
-  text-align: center;
-  margin-top: 1rem;
-  padding: 0.5rem;
-  border-radius: 5px;
-  font-weight: 500;
-}
-
-#formMsg.success {
-  background: rgba(72, 187, 120, 0.2);
-  color: #68d391;
-  border: 1px solid rgba(72, 187, 120, 0.3);
-}
-
-#formMsg.error {
-  background: rgba(245, 101, 101, 0.2);
-  color: #fc8181;
-  border: 1px solid rgba(245, 101, 101, 0.3);
-}
-
-#ideasList {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-#ideasList li {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
-  padding: 1.5rem;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(5px);
-}
-
-#ideasList li:hover {
-  background: rgba(255, 255, 255, 0.12);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-}
-
-#ideasList .idea-text {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-  color: #e2e8f0;
-}
-
-#ideasList .idea-votes {
-  color: #90cdf4;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  header h1 {
-    font-size: 2rem;
+  /* RESET Y TIPOGRAFÍA */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
-  
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+      linear-gradient(135deg, rgba(30, 30, 30, 0.8) 0%, rgba(45, 55, 72, 0.7) 50%, rgba(74, 85, 104, 0.8) 100%),
+      url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/d45f77cf-02c7-4886-8c4e-439c1313fbfd/d6p6ggk-b309ce71-b893-4459-9c8b-9d55a236d132.png/v1/fill/w_1179,h_678,q_70,strp/dark_souls___anor_londo_1_by_hoqjed_d6p6ggk-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9OTY2IiwicGF0aCI6Ii9mL2Q0NWY3N2NmLTAyYzctNDg4Ni04YzRlLTQzOWMxMzEzZmJmZC9kNnA2Z2drLWIzMDljZTcxLWI4OTMtNDQ1OS05YzhiLTlkNTVhMjM2ZDEzMi5wbmciLCJ3aWR0aCI6Ijw9MTY4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.JtLWTk1ltJJVfLqXUnlG0-0h55p4p9XcHaF8j9uA6pI');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    color: #f7fafc;
+    line-height: 1.6;
+  }
+
+  /* HEADER Y LOGO */
+  header {
+    text-align: center;
+    padding: 3rem 0 2rem 0;
+    position: relative;
+  }
+
+  .logo-container {
+    margin-bottom: 2rem;
+  }
+
+  .main-logo {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.8));
+    transition: all 0.3s ease;
+  }
+
+  .main-logo:hover {
+    filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.9)) brightness(1.1);
+    transform: scale(1.02);
+  }
+
+  .subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #d4af37;
+    margin-top: 1rem;
+    text-shadow:
+      0 0 20px rgba(212, 175, 55, 0.6),
+      0 4px 8px rgba(0, 0, 0, 0.8);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
   #countdown {
-    font-size: 2rem;
-    padding: 0.75rem 1.5rem;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow:
+      0 0 10px rgba(255, 215, 0, 0.5),
+      0 4px 8px rgba(0, 0, 0, 0.7);
+    background: rgba(255, 215, 0, 0.1);
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    display: inline-block;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   }
-  
-  main {
-    padding: 1rem;
-  }
-  
-  section {
-    padding: 1.5rem;
-  }
-  
-  #ideaForm > div {
-    flex-direction: column;
-  }
-}
 
-/* Animaciones */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+  /* BANNER SLIDER */
+  .banner {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
   }
-  to {
-    opacity: 1;
+  .banner .slider {
+    position: absolute;
+    width: 200px;
+    height: 250px;
+    top: 10%;
+    left: calc(50% - 100px);
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    animation: autoRun 20s linear infinite;
+    z-index: 2;
+  }
+  .banner .slider .item {
+    position: absolute;
+    inset: 0 0 0 0;
+    transform:
+      rotateY(calc( (var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+      translateZ(550px);
+  }
+  .banner .slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .banner .content {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1400px, 100vw);
+    height: max-content;
+    padding-bottom: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1;
+  }
+  .banner .content h1 {
+    font-family: 'ICA Rubrik';
+    font-size: 16em;
+    line-height: 1em;
+    color: #25283B;
+    position: relative;
+  }
+  .banner .content h1::after {
+    position: absolute;
+    inset: 0 0 0 0;
+    content: attr(data-content);
+    z-index: 2;
+    -webkit-text-stroke: 2px #d2d2d2;
+    color: transparent;
+  }
+  .banner .content .author {
+    font-family: Poppins;
+    text-align: right;
+    max-width: 200px;
+  }
+  .banner .content h2 {
+    font-size: 3em;
+  }
+  .banner .content .model {
+    background-image: url(images/model.png);
+    width: 100%;
+    height: 75vh;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-size: auto 130%;
+    background-repeat: no-repeat;
+    background-position: top center;
+    z-index: 1;
+  }
+  @keyframes autoRun {
+    from {
+      transform: perspective(1000px) rotateX(-16deg) rotateY(0deg);
+    }
+    to {
+      transform: perspective(1000px) rotateX(-16deg) rotateY(360deg);
+    }
+  }
+
+  /* MAIN Y SECCIONES */
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  section {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  section h2 {
+    color: #90cdf4;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  /* FORMULARIO */
+  #ideaForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  #ideaText {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    color: #f7fafc;
+    font-size: 1rem;
+    min-height: 120px;
+    resize: vertical;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+  }
+  #ideaText:focus {
+    outline: none;
+    border-color: #63b3ed;
+    box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+  }
+  #ideaText::placeholder {
+    color: #a0aec0;
+  }
+  #ideaForm > div {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  /* BOTONES */
+  button {
+    background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(66, 153, 225, 0.3);
+  }
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(66, 153, 225, 0.4);
+    background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+  }
+  button:active {
     transform: translateY(0);
   }
-}
 
-section {
-  animation: fadeIn 0.6s ease-out;
-}
+  /* MENSAJES DEL FORMULARIO */
+  #formMsg {
+    text-align: center;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-weight: 500;
+  }
+  #formMsg.success {
+    background: rgba(72, 187, 120, 0.2);
+    color: #68d391;
+    border: 1px solid rgba(72, 187, 120, 0.3);
+  }
+  #formMsg.error {
+    background: rgba(245, 101, 101, 0.2);
+    color: #fc8181;
+    border: 1px solid rgba(245, 101, 101, 0.3);
+  }
 
-#ideasList li {
-  animation: fadeIn 0.4s ease-out;
-}
+  /* LISTA DE IDEAS */
+  #ideasList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  #ideasList li {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.4s ease-out;
+  }
+  #ideasList li:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  }
+  #ideasList .idea-text {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #e2e8f0;
+  }
+  #ideasList .idea-votes {
+    color: #90cdf4;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  /* ANIMACIONES */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* MEDIA QUERIES */
+  @media (max-width: 768px) {
+    header h1 {
+      font-size: 2rem;
+    }
+    #countdown {
+      font-size: 2rem;
+      padding: 0.75rem 1.5rem;
+    }
+    main {
+      padding: 1rem;
+    }
+    section {
+      padding: 1.5rem;
+    }
+    #ideaForm > div {
+      flex-direction: column;
+    }
+  }
+  @media screen and (max-width: 1023px) {
+    .banner .slider {
+      width: 160px;
+      height: 200px;
+      left: calc(50% - 80px);
+    }
+    .banner .slider .item {
+      transform:
+        rotateY(calc( (var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+        translateZ(300px);
+    }
+    .banner .content h1 {
+      text-align: center;
+      width: 100%;
+      text-shadow: 0 10px 20px #000;
+      font-size: 7em;
+    }
+    .banner .content .author {
+      color: #fff;
+      padding: 20px;
+      text-shadow: 0 10px 20px #000;
+      z-index: 2;
+      max-width: unset;
+      width: 100%;
+      text-align: center;
+      padding: 0 30px;
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .banner .slider {
+      width: 100px;
+      height: 150px;
+      left: calc(50% - 50px);
+    }
+    .banner .slider .item {
+      transform:
+        rotateY(calc( (var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+        translateZ(180px);
+    }
+    .banner .content h1 {
+      font-size: 5em;
+    }
+       }
